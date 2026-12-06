@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện Khoa Khoa học và Công nghệ giáo dục</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css" charset="UTF-8">
+    <style>
+        :root {
+            --pink-light: #FFF0F5;
+            --pink-pastel: #FFD1DC;
+            --pink-accent: #FF85A2;
+            --pink-dark: #D6456B;
+            --yellow-light: #FFFDF0;
+            --yellow-pastel: #FFF3B0;
+            --yellow-accent: #FDCB6E;
+            --text-color: #5C4B51;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--yellow-light) 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--pink-pastel) 0%, var(--yellow-pastel) 100%);
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 4px dashed var(--pink-accent);
+            box-shadow: 0 4px 15px rgba(255, 133, 162, 0.2);
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .kitty-avatar {
+            width: 95px;
+            height: 85px;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 8px;
+            border: 3px solid var(--pink-accent);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .kitty-avatar:hover {
+            transform: rotate(-8deg) scale(1.05);
+        }
+
+        .header-title h1 {
+            color: var(--pink-dark);
+            font-size: 1.9rem;
+            font-weight: 700;
+            text-shadow: 1px 1px 0px var(--white);
+        }
+
+        .header-title p {
+            color: #7A636A;
+            font-weight: 600;
+            margin-top: 5px;
+            font-size: 1rem;
+        }
+
+        .auth-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .auth-user {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #7A636A;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-content {
+            position: relative;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        .alert {
+            padding: 14px 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background-color: var(--yellow-pastel);
+            border: 2px solid var(--yellow-accent);
+            color: var(--text-color);
+            display: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 18px;
+            border-radius: 20px;
+            border: 2px solid var(--pink-pastel);
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(255, 182, 193, 0.18);
+        }
+
+        .stat-card.yellow {
+            border-color: var(--yellow-accent);
+            background: #FFFDF7;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .search-bar {
+            background: var(--white);
+            padding: 18px;
+            border-radius: 22px;
+            border: 2px solid var(--yellow-accent);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(253, 203, 110, 0.15);
+        }
+
+        input, select {
+            padding: 10px 15px;
+            border-radius: 14px;
+            border: 2px solid var(--pink-pastel);
+            outline: none;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            background: var(--pink-light);
+        }
+
+        input:focus, select:focus {
+            border-color: var(--pink-accent);
+            background: var(--white);
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 14px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-pink {
+            background: var(--pink-accent);
+            color: var(--white);
+            box-shadow: 0 3px 0 var(--pink-dark);
+        }
+
+        .btn-pink:hover {
+            background: var(--pink-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-yellow {
+            background: var(--yellow-pastel);
+            color: var(--text-color);
+            border: 2px solid var(--yellow-accent);
+        }
+
+        .btn-yellow:hover {
+            background: var(--yellow-accent);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            border-radius: 10px;
+        }
+
+        .section-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 28px;
+            border: 2px solid var(--pink-pastel);
+            box-shadow: 0 8px 20px rgba(255, 133, 162, 0.12);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--yellow-accent);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-header h2 {
+            color: var(--pink-dark);
+            font-size: 1.35rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(90deg, var(--pink-pastel), var(--yellow-pastel));
+            color: var(--text-color);
+            padding: 13px 15px;
+            font-weight: 700;
+        }
+
+        th:first-child { border-top-left-radius: 14px; }
+        th:last-child { border-top-right-radius: 14px; }
+
+        td {
+            padding: 13px 15px;
+            border-bottom: 1px solid var(--pink-light);
+        }
+
+        tr:hover td {
+            background-color: var(--yellow-light);
+        }
+
+        .badge {
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .badge-available {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .badge-empty {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        .badge-borrowing {
+            background: var(--yellow-pastel);
+            color: #856404;
+            border: 1px solid var(--yellow-accent);
+        }
+
+        .badge-returned {
+            background: var(--pink-pastel);
+            color: var(--pink-dark);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(92, 75, 81, 0.45);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 26px;
+            width: 100%;
+            max-width: 450px;
+            border: 4px solid var(--pink-pastel);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .modal-content h3 {
+            color: var(--pink-dark);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-weight: 600;
+            color: var(--pink-dark);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 760px) {
+            .header-content {
+                padding-top: 45px;
+            }
+
+            .auth-area {
+                position: absolute;
+                right: 10px;
+                top: 10px;
+                margin-left: 0;
+            }
+
+            .header-title h1 {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+
+<header>
+    <div class="header-content">
+        <div class="kitty-avatar" title="Xin chào! Chúc bạn đọc sách vui vẻ 🎀">
+            <svg viewBox="0 0 200 180" width="100%" height="100%">
+                <path d="M 35 65 L 28 18 L 72 42 Z" fill="#FFFFFF" stroke="#5C4B51" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M 165 65 L 172 18 L 128 42 Z" fill="#FFFFFF" stroke="#5C4B51" stroke-width="6" stroke-linejoin="round"/>
+                <ellipse cx="100" cy="105" rx="76" ry="60" fill="#FFFFFF" stroke="#5C4B51" stroke-width="6"/>
+                <g transform="translate(138, 42) rotate(22)">
+                    <ellipse cx="-18" cy="0" rx="16" ry="13" fill="#FF85A2" stroke="#5C4B51" stroke-width="5"/>
+                    <ellipse cx="18" cy="0" rx="16" ry="13" fill="#FF85A2" stroke="#5C4B51" stroke-width="5"/>
+                    <circle cx="0" cy="0" r="9" fill="#FF85A2" stroke="#5C4B51" stroke-width="5"/>
+                </g>
+                <ellipse cx="64" cy="108" rx="6" ry="8" fill="#5C4B51"/>
+                <ellipse cx="136" cy="108" rx="6" ry="8" fill="#5C4B51"/>
+                <ellipse cx="100" cy="120" rx="8" ry="5.5" fill="#FDCB6E" stroke="#5C4B51" stroke-width="4"/>
+                <line x1="15" y1="98" x2="40" y2="102" stroke="#5C4B51" stroke-width="5" stroke-linecap="round"/>
+                <line x1="12" y1="115" x2="38" y2="115" stroke="#5C4B51" stroke-width="5" stroke-linecap="round"/>
+                <line x1="18" y1="132" x2="42" y2="127" stroke="#5C4B51" stroke-width="5" stroke-linecap="round"/>
+                <line x1="185" y1="98" x2="160" y2="102" stroke="#5C4B51" stroke-width="5" stroke-linecap="round"/>
+                <line x1="188" y1="115" x2="162" y2="115" stroke="#5C4B51" stroke-width="5" stroke-linecap="round"/>
+                <line x1="182" y1="132" x2="158" y2="127" stroke="#5C4B51" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="header-title">
+            <h1>🎀 Thư viện Khoa Khoa học và Công nghệ giáo dục 🎀</h1>
+            <p>Không gian tri thức thông minh • Học tập sáng tạo cùng Hello Kitty ✨</p>
+        </div>
+        <div class="auth-area">
+            <span class="auth-user" id="authUser">Khách công khai</span>
+            <button type="button" class="btn btn-pink btn-sm" id="authButton" onclick="openLoginModal()">Đăng nhập</button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div id="alertBox" class="alert"></div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number" id="statTotal">0</div>
+            <div class="stat-label">📚 Tổng số bản sách</div>
+        </div>
+        <div class="stat-card yellow">
+            <div class="stat-number" id="statAvailable">0</div>
+            <div class="stat-label">✨ Sách sẵn sàng cho mượn</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="statBorrowing">0</div>
+            <div class="stat-label">📖 Phiếu đang được mượn</div>
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Tìm theo tên sách hoặc tác giả..." oninput="renderAll()">
+        <select id="categorySelect" onchange="renderAll()">
+            <option value="">-- Tất cả chuyên ngành --</option>
+        </select>
+        <button type="button" class="btn btn-yellow" onclick="resetFilters()">Làm mới</button>
+        <button type="button" class="btn btn-yellow" onclick="resetDemoData()">Khôi phục dữ liệu mẫu</button>
+    </div>
+
+    <div class="section-card">
+        <div class="section-header">
+            <h2>📚 Danh mục Sách & Tài liệu chuyên ngành</h2>
+            <button type="button" class="btn btn-yellow" onclick="openModal('addBookModal')">➕ Thêm đầu sách mới (Thủ thư)</button>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th>Tên sách</th>
+                        <th>Tác giả</th>
+                        <th>Chuyên ngành</th>
+                        <th>Còn lại / Tổng</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="booksTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="section-header">
+            <h2>📋 Lịch sử & Quản lý Mượn - Trả sách</h2>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã phiếu</th>
+                        <th>Tên sách</th>
+                        <th>Ngày mượn</th>
+                        <th>Hạn trả</th>
+                        <th>Trạng thái</th>
+                        <th>Phí phạt</th>
+                        <th>Nghiệp vụ Thủ thư</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Đăng nhập -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h3>Đăng nhập thư viện</h3>
+        <form onsubmit="submitLogin(event)">
+            <div class="form-group">
+                <label>Vai trò:</label>
+                <select id="loginRole">
+                    <option value="reader">Độc giả</option>
+                    <option value="librarian">Thủ thư</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tên đăng nhập:</label>
+                <input type="text" id="loginUsername" autocomplete="username" required placeholder="Nhập tên đăng nhập">
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu:</label>
+                <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="Nhập mật khẩu">
+            </div>
+            <p id="loginHint" style="font-size:0.82rem;color:#7A636A;">Độc giả demo: <strong>sinhvien</strong> / <strong>123456</strong></p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-yellow" onclick="closeModal('loginModal')">Hủy</button>
+                <button type="submit" class="btn btn-pink">Đăng nhập</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Mượn sách -->
+<div id="borrowModal" class="modal">
+    <div class="modal-content">
+        <h3>🎀 Phiếu Đăng Ký Mượn Sách</h3>
+        <form onsubmit="submitBorrow(event)">
+            <input type="hidden" id="modalBookId">
+            <div class="form-group">
+                <label>Sách đang chọn:</label>
+                <input type="text" id="modalBookTitle" readonly style="background: var(--yellow-light); font-weight:700;">
+            </div>
+            <div class="form-group">
+                <label>Thời hạn mượn:</label>
+                <select id="borrowDays">
+                    <option value="7">7 ngày (Tiêu chuẩn)</option>
+                    <option value="14">14 ngày</option>
+                    <option value="30">30 ngày (Nghiên cứu / Giảng viên)</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-yellow" onclick="closeModal('borrowModal')">Hủy</button>
+                <button type="submit" class="btn btn-pink">Xác nhận mượn</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Thêm sách -->
+<div id="addBookModal" class="modal">
+    <div class="modal-content">
+        <h3>📚 Thêm Đầu Sách Mới Vào Kho</h3>
+        <form onsubmit="submitAddBook(event)">
+            <div class="form-group">
+                <label>Tên đầu sách:</label>
+                <input type="text" id="bookTitle" required placeholder="Nhập tên sách...">
+            </div>
+            <div class="form-group">
+                <label>Tác giả:</label>
+                <input type="text" id="bookAuthor" required placeholder="Nhập tên tác giả...">
+            </div>
+            <div class="form-group">
+                <label>Chuyên ngành / Thể loại:</label>
+                <select id="bookCategory" required>
+                    <option value="Quản lý giáo dục">Quản lý giáo dục</option>
+                    <option value="Công nghệ giáo dục">Công nghệ giáo dục</option>
+                    <option value="Tâm lí học giáo dục">Tâm lí học giáo dục</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Số lượng bản sao nhập kho:</label>
+                <input type="number" id="bookCopies" min="1" value="5" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-yellow" onclick="closeModal('addBookModal')">Hủy</button>
+                <button type="submit" class="btn btn-pink">Lưu vào kho</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    🎀 Thư viện Khoa Khoa học và Công nghệ giáo dục • Thiết kế với tông Hồng & Vàng Pastel 🌼
+</footer>
+
+<script>
+    const CATEGORY_OPTIONS = ["Quản lý giáo dục", "Công nghệ giáo dục", "Tâm lí học giáo dục"];
+
+    const DEFAULT_BOOKS = [
+        { id: 1, title: "Quản lý chất lượng giáo dục đại học", author: "Nguyễn Văn A", category: "Quản lý giáo dục", total: 5, available: 5 },
+        { id: 2, title: "Thiết kế hệ thống học tập thông minh (LMS)", author: "Trần Thị B", category: "Công nghệ giáo dục", total: 3, available: 3 },
+        { id: 3, title: "Tâm lí học lứa tuổi và Sư phạm đại học", author: "Lê Văn C", category: "Tâm lí học giáo dục", total: 4, available: 4 },
+        { id: 4, title: "Trí tuệ nhân tạo ứng dụng trong giảng dạy", author: "Phạm Minh D", category: "Công nghệ giáo dục", total: 6, available: 6 },
+        { id: 5, title: "Phương pháp quản lí nhà trường", author: "Hoàng Thị E", category: "Quản lý giáo dục", total: 4, available: 4 }
+    ];
+
+    let books = JSON.parse(localStorage.getItem("edtech_books")) || structuredClone(DEFAULT_BOOKS);
+    books = books.map(book => {
+        if (["Hệ thống thông tin", "AI & Giáo dục"].includes(book.category)) {
+            book.category = "Công nghệ giáo dục";
+        } else if (["Khoa học giáo dục", "Tâm lý học giáo dục"].includes(book.category)) {
+            book.category = "Tâm lí học giáo dục";
+        } else if (!CATEGORY_OPTIONS.includes(book.category)) {
+            book.category = "Quản lý giáo dục";
+        }
+        return book;
+    });
+    let records = JSON.parse(localStorage.getItem("edtech_records")) || [];
+    let currentUser = JSON.parse(localStorage.getItem("edtech_session")) || null;
+
+    const AUTH_USERS = {
+        reader: { username: "sinhvien", password: "123456", name: "Độc giả" },
+        librarian: { username: "thuthu", password: "123456", name: "Thủ thư" }
+    };
+
+    function saveData() {
+        localStorage.setItem("edtech_books", JSON.stringify(books));
+        localStorage.setItem("edtech_records", JSON.stringify(records));
+    }
+
+    function showAlert(msg) {
+        const box = document.getElementById("alertBox");
+        box.textContent = msg;
+        box.style.display = "block";
+    }
+
+    function formatDate(d) {
+        return d.toISOString().split("T")[0];
+    }
+
+    function addDays(dateStr, days) {
+        const d = new Date(dateStr + "T00:00:00");
+        d.setDate(d.getDate() + days);
+        return formatDate(d);
+    }
+
+    function renderCategories() {
+        const select = document.getElementById("categorySelect");
+        const current = select.value;
+        select.innerHTML = '<option value="">-- Tất cả chuyên ngành --</option>' +
+            CATEGORY_OPTIONS.map(c => `<option value="${c}" ${c === current ? "selected" : ""}>${c}</option>`).join("");
+    }
+
+    function renderStats() {
+        const total = books.reduce((s, b) => s + b.total, 0);
+        const available = books.reduce((s, b) => s + b.available, 0);
+        const borrowing = records.filter(r => r.status === "Đang mượn").length;
+        document.getElementById("statTotal").textContent = total;
+        document.getElementById("statAvailable").textContent = available;
+        document.getElementById("statBorrowing").textContent = borrowing;
+    }
+
+    function renderBooks() {
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        const cat = document.getElementById("categorySelect").value;
+        const filtered = books.filter(b => {
+            const matchText = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+            const matchCat = !cat || b.category === cat;
+            return matchText && matchCat;
+        });
+
+        const tbody = document.getElementById("booksTableBody");
+        tbody.innerHTML = filtered.map(b => `
+            <tr>
+                <td><strong>#${b.id}</strong></td>
+                <td><strong>${b.title}</strong></td>
+                <td>${b.author}</td>
+                <td>${b.category}</td>
+                <td><strong>${b.available}</strong> / ${b.total}</td>
+                <td>${b.available > 0
+                    ? '<span class="badge badge-available">Còn sách</span>'
+                    : '<span class="badge badge-empty">Đã mượn hết</span>'}</td>
+                <td>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        ${b.available > 0
+                            ? `<button type="button" class="btn btn-pink btn-sm" onclick="openBorrowModal(${b.id}, '${b.title.replace(/'/g, "\\'")}')">🎀 Mượn sách</button>`
+                            : '<button type="button" class="btn btn-sm" disabled style="background:#eee;color:#999;">Hết sách</button>'}
+                        ${currentUser?.role === "librarian"
+                            ? `<button type="button" class="btn btn-yellow btn-sm" onclick="deleteBook(${b.id})">🗑️ Xóa</button>`
+                            : ''}
+                    </div>
+                </td>
+            </tr>
+        `).join("") || '<tr><td colspan="7" style="text-align:center;padding:20px;">Không tìm thấy sách phù hợp 🌸</td></tr>';
+    }
+
+    function renderRecords() {
+        const tbody = document.getElementById("recordsTableBody");
+        if (!records.length) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;">Chưa có giao dịch mượn trả nào 🌸</td></tr>';
+            return;
+        }
+        tbody.innerHTML = [...records].reverse().map(r => `
+            <tr>
+                <td><strong>#PM${r.id}</strong></td>
+                <td>${r.bookTitle}</td>
+                <td>${r.borrowDate}</td>
+                <td><strong>${r.dueDate}</strong></td>
+                <td>${r.status === "Đang mượn"
+                    ? '<span class="badge badge-borrowing">Đang mượn</span>'
+                    : `<span class="badge badge-returned">Đã trả (${r.returnDate})</span>`}</td>
+                <td>${r.fine > 0
+                    ? `<strong style="color:#D6456B;">${r.fine.toLocaleString("vi-VN")} đ</strong>`
+                    : "0 đ"}</td>
+                <td>${r.status === "Đang mượn"
+                    ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-pink btn-sm" onclick="returnBook(${r.id})">✅ Trả sách</button>
+                        <button type="button" class="btn btn-yellow btn-sm" onclick="renewBook(${r.id})">⏳ Gia hạn</button>
+                       </div>`
+                    : '<span style="color:#888;font-size:0.85rem;">Hoàn tất</span>'}</td>
+            </tr>
+        `).join("");
+    }
+
+    function renderAll() {
+        renderCategories();
+        renderStats();
+        renderBooks();
+        renderRecords();
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = "flex"; }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+    function openLoginModal() {
+        if (currentUser) {
+            if (!confirm(`Đăng xuất tài khoản ${currentUser.name}?`)) return;
+            logout();
+            return;
+        }
+        openModal("loginModal");
+    }
+
+    function updateAuthUI() {
+        const userLabel = document.getElementById("authUser");
+        const authButton = document.getElementById("authButton");
+        if (currentUser) {
+            userLabel.textContent = `${currentUser.name} - ${currentUser.username}`;
+            authButton.textContent = "Đăng xuất";
+        } else {
+            userLabel.textContent = "Khách công khai";
+            authButton.textContent = "Đăng nhập";
+        }
+
+        const addBookButton = document.querySelector("button[onclick*=\"addBookModal\"]");
+        if (addBookButton) {
+            addBookButton.disabled = !currentUser || currentUser.role !== "librarian";
+            addBookButton.title = addBookButton.disabled ? "Chỉ thủ thư mới có thể thêm sách" : "Thêm đầu sách mới";
+        }
+    }
+
+    function submitLogin(e) {
+        e.preventDefault();
+        const role = document.getElementById("loginRole").value;
+        const username = document.getElementById("loginUsername").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const account = AUTH_USERS[role];
+
+        if (username !== account.username || password !== account.password) {
+            showAlert("Tài khoản hoặc mật khẩu không đúng.");
+            return;
+        }
+
+        currentUser = { role, username, name: account.name };
+        localStorage.setItem("edtech_session", JSON.stringify(currentUser));
+        closeModal("loginModal");
+        e.target.reset();
+        updateAuthUI();
+        renderAll();
+        showAlert(`Đăng nhập thành công với vai trò ${account.name}.`);
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem("edtech_session");
+        updateAuthUI();
+        renderAll();
+        showAlert("Đã đăng xuất. Trang vẫn mở công khai để khách tham khảo.");
+    }
+
+    function requireRole(role) {
+        if (currentUser && (role === "any" || currentUser.role === role)) return true;
+        if (role === "librarian") {
+            showAlert("Chức năng này chỉ dành cho Thủ thư. Vui lòng đăng nhập bằng tài khoản thủ thư.");
+        } else {
+            showAlert("Vui lòng đăng nhập để tiếp tục đăng ký mượn sách.");
+        }
+        openModal("loginModal");
+        return false;
+    }
+
+    function openBorrowModal(id, title) {
+        if (!requireRole("any")) return;
+        document.getElementById("modalBookId").value = id;
+        document.getElementById("modalBookTitle").value = title;
+        openModal("borrowModal");
+    }
+
+    function submitBorrow(e) {
+        e.preventDefault();
+        const bookId = Number(document.getElementById("modalBookId").value);
+        const days = Number(document.getElementById("borrowDays").value);
+        const book = books.find(b => b.id === bookId);
+        if (!book || book.available <= 0) return;
+
+        const borrowDate = formatDate(new Date());
+        const dueDate = addDays(borrowDate, days);
+        book.available -= 1;
+        const nextId = records.length ? Math.max(...records.map(r => r.id)) + 1 : 1;
+        records.push({ id: nextId, bookId, bookTitle: book.title, borrowDate, dueDate, returnDate: null, status: "Đang mượn", fine: 0 });
+        saveData();
+        renderAll();
+        closeModal("borrowModal");
+        e.target.reset();
+        showAlert(`🎀 Đăng ký mượn "${book.title}" thành công! Hạn trả: ${dueDate}`);
+    }
+
+    function deleteBook(bookId) {
+        if (!requireRole("librarian")) return;
+
+        const book = books.find(b => b.id === bookId);
+        if (!book) return;
+
+        const activeRecord = records.find(r => r.bookId === bookId && r.status === "Đang mượn");
+        if (activeRecord) {
+            showAlert(`Không thể xóa "${book.title}" vì đang có phiếu mượn chưa trả.`);
+            return;
+        }
+
+        if (!confirm(`Bạn có chắc muốn xóa đầu sách "${book.title}"?`)) return;
+
+        books = books.filter(b => b.id !== bookId);
+        records = records.filter(r => r.bookId !== bookId);
+        saveData();
+        renderAll();
+        showAlert(`Đã xóa đầu sách "${book.title}" khỏi kho.`);
+    }
+
+    function submitAddBook(e) {
+        e.preventDefault();
+        if (!requireRole("librarian")) return;
+        const title = document.getElementById("bookTitle").value.trim();
+        const author = document.getElementById("bookAuthor").value.trim();
+        const category = document.getElementById("bookCategory").value;
+        if (!CATEGORY_OPTIONS.includes(category)) {
+            showAlert("Chuyên ngành không hợp lệ.");
+            return;
+        }
+        const copies = Number(document.getElementById("bookCopies").value);
+        const nextId = books.length ? Math.max(...books.map(b => b.id)) + 1 : 1;
+        books.push({ id: nextId, title, author, category, total: copies, available: copies });
+        saveData();
+        renderAll();
+        closeModal("addBookModal");
+        e.target.reset();
+        showAlert(`🎀 Đã thêm đầu sách "${title}" vào kho thành công!`);
+    }
+
+    function returnBook(recordId) {
+        if (!requireRole("librarian")) return;
+        const rec = records.find(r => r.id === recordId);
+        if (!rec || rec.status !== "Đang mượn") return;
+        const todayStr = formatDate(new Date());
+        const diffDays = Math.floor((new Date(todayStr + "T00:00:00") - new Date(rec.dueDate + "T00:00:00")) / 86400000);
+        rec.fine = diffDays > 0 ? diffDays * 5000 : 0;
+        rec.returnDate = todayStr;
+        rec.status = "Đã trả";
+        const book = books.find(b => b.id === rec.bookId);
+        if (book) book.available += 1;
+        saveData();
+        renderAll();
+        showAlert(rec.fine > 0 ? `⚠️ Đã trả sách quá hạn! Phí phạt: ${rec.fine.toLocaleString("vi-VN")} đ.` : "🎀 Đã xác nhận trả sách đúng hạn!");
+    }
+
+    function renewBook(recordId) {
+        if (!requireRole("librarian")) return;
+        const rec = records.find(r => r.id === recordId);
+        if (!rec || rec.status !== "Đang mượn") return;
+        rec.dueDate = addDays(rec.dueDate, 7);
+        saveData();
+        renderAll();
+        showAlert(`✨ Đã gia hạn thêm 7 ngày! Hạn trả mới: ${rec.dueDate}`);
+    }
+
+    function resetFilters() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("categorySelect").value = "";
+        renderAll();
+    }
+
+    function resetDemoData() {
+        if (!requireRole("librarian")) return;
+        books = structuredClone(DEFAULT_BOOKS);
+        records = [];
+        saveData();
+        renderAll();
+        showAlert("🌼 Đã khôi phục dữ liệu mẫu ban đầu.");
+    }
+
+    window.onclick = function(e) {
+        if (e.target.classList.contains("modal")) e.target.style.display = "none";
+    };
+
+    document.getElementById("loginRole").addEventListener("change", function() {
+        document.getElementById("loginHint").innerHTML = this.value === "librarian"
+            ? "Thủ thư demo: <strong>thuthu</strong> / <strong>123456</strong>"
+            : "Độc giả demo: <strong>sinhvien</strong> / <strong>123456</strong>";
+    });
+
+    updateAuthUI();
+    renderAll();
+</script>
+<script src="app.js" charset="UTF-8"></script>
+</body>
+</html>
